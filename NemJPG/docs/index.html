@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NemJPG - Konverter billeder nemt | macOS & Windows</title>
+    <meta name="description" content="NemJPG konverterer dine billeder hurtigt og gratis. Drag & drop til macOS, hoejreklik-menu til Windows. 20+ formater.">
+    <style>
+        :root {
+            --blue: #3B82F6;
+            --blue-dark: #2563EB;
+            --blue-light: #60A5FA;
+            --green: #10B981;
+            --amber: #F59E0B;
+            --bg: #0A0F1C;
+            --bg-subtle: #111827;
+            --card: #1A2235;
+            --card-hover: #1E293B;
+            --text: #F1F5F9;
+            --muted: #8B9DC3;
+            --border: rgba(255,255,255,0.07);
+            --radius: 16px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg); color: var(--text); line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 1060px; margin: 0 auto; padding: 0 28px; }
+
+        /* Nav */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(10,15,28,0.85); backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+        }
+        nav .inner {
+            max-width: 1060px; margin: 0 auto; padding: 0 28px;
+            display: flex; align-items: center; justify-content: space-between; height: 60px;
+        }
+        nav .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.15em; }
+        nav .logo img { width: 32px; height: 32px; border-radius: 8px; }
+        nav .links { display: flex; gap: 28px; align-items: center; }
+        nav .links a { color: var(--muted); text-decoration: none; font-size: 0.9em; font-weight: 500; transition: color 0.2s; }
+        nav .links a:hover { color: var(--text); }
+        .nav-dl {
+            background: var(--blue); color: white !important; padding: 7px 18px; border-radius: 8px;
+            font-weight: 600 !important; transition: background 0.2s !important;
+        }
+        .nav-dl:hover { background: var(--blue-dark) !important; }
+
+        /* Hero */
+        .hero {
+            text-align: center; padding: 140px 28px 80px;
+            background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59,130,246,0.15) 0%, transparent 100%);
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(59,130,246,0.3), transparent);
+        }
+        .hero-icon {
+            width: 120px; height: 120px; border-radius: 28px; margin-bottom: 28px;
+            box-shadow: 0 20px 60px rgba(59,130,246,0.25), 0 0 0 1px rgba(255,255,255,0.08);
+        }
+        .hero h1 {
+            font-size: 3.8em; font-weight: 800; letter-spacing: -2px;
+            margin-bottom: 16px; line-height: 1.1;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #60A5FA, #3B82F6, #818CF8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero .tagline {
+            font-size: 1.35em; color: var(--muted); max-width: 520px; margin: 0 auto 20px;
+            font-weight: 400;
+        }
+        .hero .sub {
+            font-size: 0.95em; color: rgba(139,157,195,0.7); margin-bottom: 40px;
+        }
+
+        /* Platform pills */
+        .platform-pills {
+            display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px;
+        }
+        .pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 14px; border-radius: 100px; font-size: 0.8em; font-weight: 600;
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--muted);
+        }
+        .pill.free { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.25); color: #6EE7B7; }
+        .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+        /* Download cards */
+        .dl-cards {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+            max-width: 640px; margin: 0 auto;
+        }
+        .dl-card {
+            position: relative; display: flex; flex-direction: column; align-items: center;
+            padding: 32px 24px 28px; border-radius: var(--radius); text-decoration: none; color: var(--text);
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+        }
+        .dl-card:hover { transform: translateY(-3px); }
+        .dl-card.mac {
+            background: linear-gradient(145deg, #1E3A5F, #162844);
+            border: 1px solid rgba(59,130,246,0.25);
+            box-shadow: 0 4px 24px rgba(59,130,246,0.1);
+        }
+        .dl-card.mac:hover { box-shadow: 0 12px 40px rgba(59,130,246,0.2); }
+        .dl-card.win {
+            background: linear-gradient(145deg, #1E2A3F, #161E30);
+            border: 1px solid rgba(139,157,195,0.15);
+            box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+        }
+        .dl-card.win:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+        .dl-card .platform-icon { font-size: 2.4em; margin-bottom: 12px; }
+        .dl-card h3 { font-size: 1.1em; font-weight: 700; margin-bottom: 4px; }
+        .dl-card .detail { font-size: 0.8em; color: var(--muted); margin-bottom: 16px; }
+        .dl-card .btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 10px 24px; border-radius: 10px; font-weight: 700; font-size: 0.9em;
+        }
+        .dl-card.mac .btn { background: var(--blue); color: white; }
+        .dl-card.win .btn { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.15); }
+        .dl-card .version { position: absolute; top: 12px; right: 14px; font-size: 0.7em; color: var(--muted); opacity: 0.7; }
+
+        /* Sections */
+        section { padding: 80px 0; }
+        .section-label {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.75em; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
+            color: var(--blue-light); margin-bottom: 12px;
+        }
+        section h2 {
+            font-size: 2.4em; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px;
+            line-height: 1.15;
+        }
+        section .subtitle { color: var(--muted); margin-bottom: 48px; font-size: 1.1em; max-width: 500px; }
+        section.center { text-align: center; }
+        section.center .subtitle { margin-left: auto; margin-right: auto; }
+
+        /* Feature grid */
+        .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .feature {
+            background: var(--card); border-radius: var(--radius); padding: 28px;
+            border: 1px solid var(--border); transition: border-color 0.25s, background 0.25s;
+        }
+        .feature:hover { border-color: rgba(59,130,246,0.2); background: var(--card-hover); }
+        .feature .feat-icon {
+            width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.3em; margin-bottom: 16px;
+            background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.15);
+        }
+        .feature h3 { font-size: 1.05em; margin-bottom: 6px; font-weight: 700; }
+        .feature p { color: var(--muted); font-size: 0.9em; line-height: 1.55; }
+
+        /* Steps */
+        .steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .step-card {
+            text-align: center; padding: 32px 24px;
+            background: var(--card); border-radius: var(--radius); border: 1px solid var(--border);
+        }
+        .step-num {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), #4F46E5);
+            font-weight: 800; font-size: 1.1em; margin-bottom: 16px;
+            box-shadow: 0 4px 16px rgba(59,130,246,0.3);
+        }
+        .step-card h3 { margin-bottom: 8px; font-weight: 700; }
+        .step-card p { color: var(--muted); font-size: 0.9em; }
+
+        /* Formats */
+        .formats-wrap {
+            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+            max-width: 700px; margin: 0 auto;
+        }
+        .fmt {
+            padding: 7px 16px; border-radius: 8px; font-weight: 700; font-size: 0.82em;
+            letter-spacing: 0.3px;
+        }
+        .fmt.img { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2); color: #93C5FD; }
+        .fmt.raw { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.2); color: #FCD34D; }
+
+        /* Requirements grid */
+        .req-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .req-card {
+            background: var(--card); border-radius: var(--radius); padding: 28px;
+            border: 1px solid var(--border);
+        }
+        .req-card h3 { font-size: 1.15em; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .req-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+        .req-row:last-child { border: none; }
+        .req-row .label { color: var(--muted); font-size: 0.9em; }
+        .req-row .val { font-weight: 600; font-size: 0.9em; }
+
+        /* FAQ */
+        .faq-list { max-width: 700px; margin: 0 auto; }
+        details {
+            background: var(--card); border-radius: 12px; margin-bottom: 8px;
+            border: 1px solid var(--border); transition: border-color 0.2s;
+        }
+        details:hover { border-color: rgba(59,130,246,0.15); }
+        details[open] { border-color: rgba(59,130,246,0.2); }
+        summary {
+            padding: 18px 22px; cursor: pointer; font-weight: 600; font-size: 0.95em;
+            list-style: none; display: flex; align-items: center; justify-content: space-between;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::after {
+            content: '+'; color: var(--blue); font-weight: 800; font-size: 1.2em;
+            width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; background: rgba(59,130,246,0.1); flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+        details[open] summary::after { content: '-'; transform: rotate(180deg); }
+        details .answer { padding: 0 22px 18px; color: var(--muted); font-size: 0.92em; line-height: 1.6; }
+
+        /* CTA */
+        .cta-section {
+            text-align: center; padding: 80px 28px;
+            background: linear-gradient(180deg, var(--bg), #111A2E);
+            border-top: 1px solid var(--border);
+        }
+        .cta-section h2 { font-size: 2.2em; margin-bottom: 12px; }
+        .cta-section p { color: var(--muted); margin-bottom: 32px; font-size: 1.1em; }
+        .cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .cta-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 28px; border-radius: 12px; text-decoration: none;
+            font-weight: 700; font-size: 1em; transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .cta-btn:hover { transform: translateY(-2px); }
+        .cta-btn.primary { background: var(--blue); color: white; box-shadow: 0 4px 20px rgba(59,130,246,0.3); }
+        .cta-btn.primary:hover { box-shadow: 0 8px 32px rgba(59,130,246,0.4); }
+        .cta-btn.secondary { background: rgba(255,255,255,0.07); color: var(--text); border: 1px solid var(--border); }
+
+        /* Footer */
+        footer {
+            text-align: center; padding: 40px 28px; color: var(--muted); font-size: 0.85em;
+            border-top: 1px solid var(--border);
+        }
+        footer a { color: var(--blue-light); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        footer .footer-links { display: flex; gap: 20px; justify-content: center; margin-top: 10px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.6em; letter-spacing: -1px; }
+            .hero .tagline { font-size: 1.1em; }
+            .dl-cards { grid-template-columns: 1fr; max-width: 340px; }
+            .features { grid-template-columns: 1fr; }
+            .steps-row { grid-template-columns: 1fr; }
+            .req-grid { grid-template-columns: 1fr; }
+            nav .links { display: none; }
+            section h2 { font-size: 1.8em; }
+        }
+        @media (max-width: 480px) {
+            .hero { padding: 120px 20px 60px; }
+            .hero h1 { font-size: 2.2em; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="inner">
+        <a href="#" class="logo">
+            <img src="icon.svg" alt="NemJPG">
+            NemJPG
+        </a>
+        <div class="links">
+            <a href="#features">Funktioner</a>
+            <a href="#formats">Formater</a>
+            <a href="#howto">Saadan virker det</a>
+            <a href="#faq">FAQ</a>
+            <a href="#download" class="nav-dl">Download</a>
+        </div>
+    </div>
+</nav>
+
+<div class="hero">
+    <img src="icon.svg" alt="NemJPG" class="hero-icon">
+    <h1><span>NemJPG</span></h1>
+    <p class="tagline">Konverter alle dine billeder med et klik.<br>Gratis, hurtig og uden bloatware.</p>
+    <p class="sub">macOS &middot; Windows &middot; 20+ formater &middot; 100% offline</p>
+
+    <div class="platform-pills">
+        <span class="pill free"><span class="dot"></span> Gratis</span>
+        <span class="pill">macOS 13+</span>
+        <span class="pill">Windows 10/11</span>
+        <span class="pill">Open source</span>
+    </div>
+
+    <div class="dl-cards" id="download">
+        <a href="https://apps.apple.com/app/nemjpg/id6760638406" class="dl-card mac">
+            <span class="version">v1.0</span>
+            <div class="platform-icon">&#63743;</div>
+            <h3>macOS</h3>
+            <p class="detail">Apple Silicon & Intel</p>
+            <span class="btn">Download fra App Store</span>
+        </a>
+        <a href="https://github.com/DrHejmadi/hejmadi.github.io/raw/main/NemJPG/Windows/NemJPG-Windows.zip" class="dl-card win">
+            <span class="version">v2.0</span>
+            <div class="platform-icon">&#8862;</div>
+            <h3>Windows</h3>
+            <p class="detail">Windows 10 & 11</p>
+            <span class="btn">Download .zip</span>
+        </a>
+    </div>
+</div>
+
+<div class="container">
+
+    <section id="features">
+        <div class="section-label">Funktioner</div>
+        <h2>Alt hvad du har brug for</h2>
+        <p class="subtitle">Ingen tunge programmer. Bare enkel, hurtig billedkonvertering.</p>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feat-icon">&#9889;</div>
+                <h3>Lynhurtig</h3>
+                <p>Konverter hundredvis af billeder paa sekunder med native billedbehandling.</p>
+            </div>
+            <div class="feature">
+                <div class="feat-icon">&#128194;</div>
+                <h3>Drag & Drop (macOS)</h3>
+                <p>Traek billeder eller mapper ind. Vaelg format, kvalitet og resize.</p>
+            </div>
+            <div class="feature">
+                <div class="feat-icon">&#128736;</div>
+                <h3>Hoejreklik (Windows)</h3>
+                <p>Konverter direkte fra hoejreklik-menuen i Stifinder.</p>
+            </div>
+            <div class="feature">
+                <div class="feat-icon">&#127912;</div>
+                <h3>20+ formater</h3>
+                <p>PNG, HEIC, WebP, TIFF, RAW-filer fra alle store kameramaerker.</p>
+            </div>
+            <div class="feature">
+                <div class="feat-icon">&#128200;</div>
+                <h3>Filstoerrelse-rapport</h3>
+                <p>Se praecis hvor meget plads du sparer for hver konverteret fil.</p>
+            </div>
+            <div class="feature">
+                <div class="feat-icon">&#128274;</div>
+                <h3>100% privat</h3>
+                <p>Al konvertering sker lokalt. Ingen data sendes over internettet.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="howto" class="center">
+        <div class="section-label">Saadan virker det</div>
+        <h2>Tre nemme trin</h2>
+        <p class="subtitle">Ingen kompliceret opsaetning. Det virker med det samme.</p>
+
+        <div class="steps-row">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <h3>Download</h3>
+                <p>Hent NemJPG til macOS fra App Store eller Windows som zip-fil.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <h3>Vaelg billeder</h3>
+                <p>Drag & drop paa macOS, eller hoejreklik paa filer i Windows Stifinder.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <h3>Faerdig!</h3>
+                <p>Konverterede billeder gemmes i en undermappe. Originaler beholdes altid.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="formats" class="center">
+        <div class="section-label">Formater</div>
+        <h2>Understoetter alt</h2>
+        <p class="subtitle">Input-formater der kan konverteres til JPG, PNG, WebP eller TIFF</p>
+
+        <div class="formats-wrap">
+            <span class="fmt img">PNG</span>
+            <span class="fmt img">BMP</span>
+            <span class="fmt img">GIF</span>
+            <span class="fmt img">TIFF</span>
+            <span class="fmt img">WebP</span>
+            <span class="fmt img">ICO</span>
+            <span class="fmt img">HEIC</span>
+            <span class="fmt img">HEIF</span>
+            <span class="fmt img">AVIF</span>
+            <span class="fmt raw">CR2</span>
+            <span class="fmt raw">NEF</span>
+            <span class="fmt raw">ARW</span>
+            <span class="fmt raw">DNG</span>
+            <span class="fmt raw">ORF</span>
+            <span class="fmt raw">PSD</span>
+            <span class="fmt raw">JP2</span>
+            <span class="fmt raw">RAW</span>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.82em; color: var(--muted);">
+            <span style="color: #93C5FD;">&#9632;</span> Standard &nbsp;
+            <span style="color: #FCD34D;">&#9632;</span> RAW / Professionelt
+        </p>
+    </section>
+
+    <section>
+        <div class="section-label">Systemkrav</div>
+        <h2>Virker paa det meste</h2>
+        <p class="subtitle">Minimale krav - ingen store downloads.</p>
+
+        <div class="req-grid">
+            <div class="req-card">
+                <h3>&#63743; macOS</h3>
+                <div class="req-row"><span class="label">System</span><span class="val">macOS 13 Ventura+</span></div>
+                <div class="req-row"><span class="label">Processor</span><span class="val">Apple Silicon & Intel</span></div>
+                <div class="req-row"><span class="label">Stoerrelse</span><span class="val">&lt; 2 MB</span></div>
+                <div class="req-row"><span class="label">Pris</span><span class="val" style="color: #6EE7B7;">Gratis</span></div>
+            </div>
+            <div class="req-card">
+                <h3>&#8862; Windows</h3>
+                <div class="req-row"><span class="label">System</span><span class="val">Windows 10 / 11</span></div>
+                <div class="req-row"><span class="label">PowerShell</span><span class="val">5.1+ (indbygget)</span></div>
+                <div class="req-row"><span class="label">Stoerrelse</span><span class="val">&lt; 50 KB</span></div>
+                <div class="req-row"><span class="label">Pris</span><span class="val" style="color: #6EE7B7;">Gratis</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="center">
+        <div class="section-label">FAQ</div>
+        <h2>Ofte stillede spoergsmaal</h2>
+        <p class="subtitle">Svar paa de mest almindelige spoergsmaal</p>
+
+        <div class="faq-list">
+            <details>
+                <summary>Sletter NemJPG mine originale billeder?</summary>
+                <p class="answer">Nej. Alle originaler bevares. Konverterede filer gemmes i en separat undermappe kaldet "NemJPG_output".</p>
+            </details>
+            <details>
+                <summary>Hvad med gennemsigtige PNG-billeder?</summary>
+                <p class="answer">Gennemsigtige omraader erstattes med en hvid baggrund ved konvertering til JPG. Du kan aendre baggrundsfarven i indstillinger.</p>
+            </details>
+            <details>
+                <summary>Hvilken JPEG-kvalitet bruges?</summary>
+                <p class="answer">Standard er 95% (hoej kvalitet). Du kan vaelge mellem hoej (95%), medium (80%), web (70%) og komprimeret (50%).</p>
+            </details>
+            <details>
+                <summary>Kan jeg resize billeder samtidig?</summary>
+                <p class="answer">Ja. Saet en max bredde eller hoejde i indstillingerne. Aspect ratio bevares altid.</p>
+            </details>
+            <details>
+                <summary>Virker HEIC/HEIF paa Windows?</summary>
+                <p class="answer">Ja, hvis "HEIF Image Extensions" er installeret fra Microsoft Store (ofte pre-installeret paa Windows 10/11).</p>
+            </details>
+            <details>
+                <summary>Er NemJPG sikkert?</summary>
+                <p class="answer">Ja. NemJPG sender ingen data over internettet. Al konvertering sker 100% lokalt paa din maskine. Koden er open source.</p>
+            </details>
+        </div>
+    </section>
+
+</div>
+
+<div class="cta-section">
+    <h2>Klar til at konvertere?</h2>
+    <p>Download NemJPG gratis og begynd med det samme.</p>
+    <div class="cta-buttons">
+        <a href="https://apps.apple.com/app/nemjpg/id6760638406" class="cta-btn primary">
+            &#63743; Download til macOS
+        </a>
+        <a href="https://github.com/DrHejmadi/hejmadi.github.io/raw/main/NemJPG/Windows/NemJPG-Windows.zip" class="cta-btn secondary">
+            &#8862; Download til Windows
+        </a>
+    </div>
+</div>
+
+<footer>
+    <p>NemJPG &mdash; Lavet af <a href="https://hejmadi.com">Michael Skov Hejmadi</a></p>
+    <div class="footer-links">
+        <a href="https://github.com/DrHejmadi/NemJPG">GitHub</a>
+        <a href="privacy.html">Privatlivspolitik</a>
+    </div>
+</footer>
+
+</body>
+</html>
