@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 · Dus rosa · Lægehuset Ferritslev — mockup</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:19px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:'Iowan Old Style','Palatino',Georgia,serif}
+.topbar{font-family:system-ui,sans-serif;font-size:15.5px;font-weight:700}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:11px;padding-bottom:11px}
+.topbar a{color:inherit;text-decoration:none}
+.topbar .akutpil{background:var(--akut);color:#fff;padding:7px 16px;border-radius:999px}
+header.site{padding:20px 0}
+header.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{text-decoration:none;color:var(--ink)}
+.brand b{font-size:27px;font-family:'Iowan Old Style','Palatino',Georgia,serif}
+.brand small{display:block;font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.nav{display:flex;gap:22px;font-family:system-ui,sans-serif;font-size:16.5px;font-weight:600}
+.nav a{color:var(--ink);text-decoration:none;padding-bottom:6px}
+.aktuelt{font-family:system-ui,sans-serif;font-size:15.5px}
+.aktuelt .wrap{padding-top:12px;padding-bottom:12px}
+.hero{padding:52px 0 34px}
+.hero-cols{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.label{font-family:system-ui,sans-serif;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:inline-block}
+h1{font-size:52px;line-height:1.1;margin:14px 0 18px}
+.lede{font-size:21px;color:var(--muted);max-width:34em}
+.cta{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.cta a{font-family:system-ui,sans-serif;font-weight:700;font-size:17px;text-decoration:none;padding:15px 26px;display:inline-block}
+.hero-img figcaption{font-family:system-ui,sans-serif;font-size:14px;color:var(--muted);padding-top:10px}
+.hero-img img{width:100%;height:auto;display:block}
+section.genveje{padding:36px 0 20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:16px}
+.card{padding:22px;text-decoration:none;color:var(--ink);display:block}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{font-family:system-ui,sans-serif;font-size:15.5px;color:var(--muted)}
+.card .go{display:block;margin-top:12px;font-family:system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--acc)}
+.card .nr{display:block;margin-bottom:8px}
+section.om{padding:44px 0}
+.om-cols{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.om h2{font-size:36px;margin:12px 0 16px}
+.om p{margin-bottom:14px;color:var(--ink)}
+.om .mere{font-family:system-ui,sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+.om img{width:100%;border-radius:8px}
+.note{font-family:system-ui,sans-serif;font-size:16px;background:var(--soft);padding:16px 20px;border-radius:10px;max-width:52em;margin:0 0 40px}
+footer{margin-top:30px;padding:36px 0 46px;font-family:system-ui,sans-serif;font-size:15px;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;color:var(--ink)}
+footer a{display:block;color:var(--muted);text-decoration:none;margin-bottom:6px}
+.demo-badge{position:fixed;bottom:14px;right:14px;background:var(--acc);color:#fff;font:700 12px system-ui;padding:7px 12px;border-radius:999px;opacity:.92}
+@media(max-width:900px){.hero-cols,.om-cols{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}h1{font-size:38px!important}footer .wrap{grid-template-columns:1fr}}
+
+:root{--bg:#FBF5F3;--card:#FFFFFF;--ink:#3D2530;--muted:#8A6B77;--line:#EBD9DC;--acc:#9C4368;--deep:#6E2C48;--soft:#F4E4E8;--akut:#B93A3A;--topbar-bg:#6E2C48;--topbar-ink:#FAEFF2}
+.topbar{background:var(--topbar-bg);color:var(--topbar-ink)}
+.btn-a{background:var(--acc);color:#fff;border-radius:12px}.btn-b{background:transparent;color:var(--deep);border:1.5px solid var(--acc);border-radius:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.card.akut{border-color:#E5B9B9}.card.akut h3{color:var(--akut)}
+.hero-wrap{background:var(--soft);border-radius:26px;padding:44px}
+.hero-img img{border-radius:14px}
+.label{color:var(--acc)}.aktuelt{background:var(--soft)}
+.nav a.on{color:var(--acc);border-bottom:3px solid var(--acc)}
+footer{background:var(--soft)}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a href="#">Ring 65 98 10 02 · tid samme dag kl. 8.00–8.30</a><a class="akutpil" href="#">Akut hjælp →</a></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#"><b>Lægehuset Ferritslev</b><small>Med patienten i fokus</small></a>
+  <nav class="nav"><a class="on" href="#">Forside</a><a href="#">Bestil tid</a><a href="#">Akut</a><a href="#">Om klinikken</a><a href="#">Patientinfo</a><a href="#">Kontakt</a></nav>
+</div></header>
+<div class="aktuelt"><div class="wrap"><b>Aktuelt:</b> Alt kører normalt. Tider til i morgen frigives i dag kl. 16.00 i Min Læge.</div></div>
+<div class="hero"><div class="wrap"><div class="hero-wrap"><div class="hero-cols"><div>
+      <span class="label">Velkommen</span>
+      <h1>Velkommen til Lægehuset Ferritslev</h1>
+      <p class="lede">Lægehuset ligger i skønne landlige omgivelser mellem Odense og Nyborg, lige syd for Langeskov. Vi arbejder efter princippet <em>"Tid samme dag"</em> — det sikrer, at vi ikke har lang ventetid.</p>
+      <div class="cta"><a class="btn-a" href="#">Sådan får du en tid</a><a class="btn-b" href="#">Ring 65 98 10 02</a></div></div>
+      <figure class="hero-img"><img src="img/stemning-facade.jpg" alt="Lægehuset set udefra" width="1100" height="619"><figcaption>Lægehuset på Ørbækvej — mellem Odense og Nyborg.</figcaption></figure></div></div></div></div>
+<section class="genveje"><div class="wrap">
+  <span class="label">Genveje</span>
+  <div class="grid4">
+    <a class="card" href="#"><h3>Bestil tid samme dag</h3><p>Book i Min Læge-appen — tiderne åbnes kl. 16.00 dagen før. Uden app: ring 8.00–8.30.</p><span class="go">Sådan gør du →</span></a>
+    <a class="card" href="#"><h3>Forny recept</h3><p>Via Min Læge eller telefonisk 9.00–12.00. Ekspederes normalt på 24–48 timer.</p><span class="go">Læs mere →</span></a>
+    <a class="card" href="#"><h3>E-konsultation</h3><p>Korte, afgrænsede, ikke-akutte spørgsmål. Op til 5 dage før svar.</p><span class="go">Læs mere →</span></a>
+    <a class="card akut" href="#"><h3>⚠ Akut sygdom</h3><p>Ring til os i dagtid — efter kl. 16 og i weekenden er det Lægevagten 70 11 07 07. Livstruende: ring 112.</p><span class="go">Se numrene →</span></a>
+  </div>
+</div></section>
+<section class="om"><div class="wrap">
+  <span class="label">Hvem er vi</span>
+  <h2>Læger og personale</h2>
+  <p style="max-width:34em">Syv speciallæger i almen medicin, fire sygeplejersker, vores farmakonom og en dejlig flok medicinstuderende som praksisassistenter. <a class="mere" href="#">Mød os alle sammen →</a></p>
+</div></section>
+<section><div class="wrap">
+  <div class="note"><b>Tid samme dag:</b> Kun kontrol af kronisk sygdom, planlagte børne- og graviditetsundersøgelser samt attester kan få planlagte tider. Alt andet klarer vi samme dag.</div>
+</div></section>
+<footer><div class="wrap">
+  <div><h4>Lægehuset Ferritslev (Fyn) I/S</h4>Ørbækvej 871 B, 5863 Ferritslev<br>Telefon <b>65 98 10 02</b> · mail@65981002.dk<br>Ydernr. 04 27 81 · CVR 35 69 63 26</div>
+  <div><h4>Selvbetjening</h4><a href="#">Bestil tid samme dag</a><a href="#">Forny recept</a><a href="#">Akut hjælp</a></div>
+  <div><h4>Om og jura</h4><a href="#">Læger og personale</a><a href="#">Privatlivspolitik</a><a href="#">Tilgængelighed</a></div>
+</div></footer>
+<div class="demo-badge">MOCKUP · 7 · Dus rosa</div>
+<a href="../index.html" style="position:fixed;bottom:14px;left:14px;background:#1E4D33;color:#fff;font:700 13px system-ui,sans-serif;padding:9px 15px;border-radius:999px;text-decoration:none;z-index:9999;box-shadow:0 2px 8px rgba(0,0,0,.3)">&#8592; Alle designforslag</a>
+</body>
+</html>
